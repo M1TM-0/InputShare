@@ -1,0 +1,41 @@
+[Unit]
+Description=Input Share: teclado e mouse no tablet por Bluetooth
+Documentation=file:///usr/share/doc/input-share/README.md
+PartOf=graphical-session.target
+After=graphical-session.target
+
+[Service]
+Type=notify
+ExecStart=/usr/bin/input-share daemon
+Restart=on-failure
+RestartSec=2
+# Se o processo travar, é encerrado e o kernel devolve o teclado e o mouse.
+WatchdogSec=15
+TimeoutStopSec=8
+Slice=session.slice
+
+ConfigurationDirectory=input-share
+ConfigurationDirectoryMode=0700
+RuntimeDirectory=input-share
+RuntimeDirectoryMode=0700
+UMask=0077
+
+# Menor privilégio: só lê o sistema, sem rede IP e sem ganhar permissões.
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=read-only
+PrivateTmp=yes
+ProtectKernelTunables=yes
+ProtectControlGroups=yes
+RestrictAddressFamilies=AF_UNIX AF_BLUETOOTH
+RestrictNamespaces=yes
+RestrictRealtime=yes
+RestrictSUIDSGID=yes
+LockPersonality=yes
+MemoryDenyWriteExecute=yes
+SystemCallArchitectures=native
+SystemCallFilter=@system-service
+SystemCallErrorNumber=EPERM
+
+[Install]
+WantedBy=graphical-session.target

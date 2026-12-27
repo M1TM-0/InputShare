@@ -1,0 +1,44 @@
+# Pacote local: compila a partir desta árvore. Use, dentro de packaging/:
+#   makepkg -si
+#
+# O Rust pode vir do pacman ou do rustup; por isso não é listado em makedepends,
+# e sim verificado em build().
+
+pkgname=input-share
+pkgver=1.0.1
+pkgrel=1
+pkgdesc='Compartilha o teclado e o mouse com um tablet Android por Bluetooth HID (HOGP)'
+arch=('x86_64')
+license=('GPL-3.0-or-later')
+depends=('bluez' 'dbus' 'gcc-libs' 'glib2' 'glibc' 'gtk4' 'hicolor-icon-theme' 'libinput' 'systemd-libs')
+makedepends=('pkgconf')
+optdepends=('hyprland: alternância pela borda da tela'
+            'waybar: ícone na bandeja'
+            'bluez-utils: ajuste opcional de latência')
+options=('!debug' '!lto')
+
+build() {
+  cd "$startdir/.."
+  if ! command -v cargo >/dev/null; then
+    error 'O cargo não foi encontrado. Instale o pacote "rust" ou o rustup.'
+    return 1
+  fi
+  cargo build --release --locked
+}
+
+check() {
+  cd "$startdir/.."
+  cargo test --release --locked --lib
+}
+
+package() {
+  cd "$startdir/.."
+  install -Dm755 -t "$pkgdir/usr/bin" target/release/input-share target/release/input-share-gui
+  install -Dm644 -t "$pkgdir/usr/lib/systemd/user" packaging/input-share.service
+  install -Dm644 -t "$pkgdir/usr/share/applications" packaging/io.github.inputshare.desktop
+  install -Dm644 -t "$pkgdir/usr/share/icons/hicolor/scalable/apps" packaging/icons/input-share*.svg
+  install -Dm755 -t "$pkgdir/usr/share/input-share" contrib/latencia-ble.sh
+  install -Dm644 -t "$pkgdir/usr/share/doc/input-share" README.md
+  install -Dm644 -t "$pkgdir/usr/share/doc/input-share/docs" docs/*.md
+  install -Dm644 -t "$pkgdir/usr/share/licenses/input-share" LICENSE
+}

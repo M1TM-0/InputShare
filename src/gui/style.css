@@ -1,0 +1,84 @@
+* {
+  border-radius: 0;
+  box-shadow: none;
+  text-shadow: none;
+  -gtk-icon-shadow: none;
+}
+
+window, dialog, messagedialog { background: #0a0a0a; color: #d4d4d4; }
+window.csd { border: 1px solid #2b2b2b; }
+
+headerbar {
+  background: #0a0a0a;
+  border-bottom: 1px solid #242424;
+  min-height: 38px;
+  padding: 0 4px;
+}
+headerbar button { background: none; border-color: transparent; min-width: 28px; min-height: 28px; padding: 0; }
+headerbar button:hover { background: #1c1c1c; }
+
+.sidebar { background: #0a0a0a; border-right: 1px solid #242424; padding: 12px 0; }
+.sidebar row { padding: 9px 20px 9px 18px; color: #8f8f8f; border-left: 2px solid transparent; background: none; }
+.sidebar row:hover { color: #d4d4d4; }
+.sidebar row:selected { color: #f2f2f2; border-left-color: #e0e0e0; background: #141414; }
+
+.page { padding: 28px 32px 40px 32px; }
+.headline { font-size: 1.7em; font-weight: 500; color: #f2f2f2; }
+.muted { color: #8f8f8f; font-size: 0.92em; }
+.section-title { color: #8f8f8f; margin: 30px 0 8px 0; }
+.page > .section-title:first-child { margin-top: 0; }
+.rows { border: 1px solid #242424; }
+.row { padding: 11px 14px; border-top: 1px solid #1c1c1c; min-height: 26px; }
+.row:first-child { border-top: none; }
+.row-action { margin: 10px 14px; }
+.section-action { margin-top: 10px; }
+.value { color: #f2f2f2; font-feature-settings: "tnum"; }
+
+.targets { border: 1px solid #242424; margin: 22px 0 18px 0; }
+.target { padding: 20px 18px; color: #6f6f6f; }
+.target .target-title { font-size: 1.2em; }
+.target .muted { color: #6f6f6f; }
+.target.active { background: #dedede; color: #0a0a0a; }
+.target.active .muted { color: #4a4a4a; }
+
+.passkey { font-size: 2.6em; letter-spacing: 0.14em; color: #f2f2f2; font-feature-settings: "tnum"; }
+
+.message { background: #191919; border-bottom: 1px solid #4a4a4a; padding: 9px 18px; color: #f2f2f2; }
+
+button, spinbutton, dropdown > button {
+  background: #121212;
+  background-image: none;
+  color: #d4d4d4;
+  border: 1px solid #333333;
+  min-height: 28px;
+  padding: 2px 12px;
+  font-weight: normal;
+}
+button:hover, dropdown > button:hover { background: #1c1c1c; border-color: #4a4a4a; }
+button:active { background: #262626; }
+button:disabled { color: #5a5a5a; border-color: #232323; }
+button.primary { background: #dedede; color: #0a0a0a; border-color: #dedede; }
+button.primary:hover { background: #ffffff; }
+button.primary:disabled { background: #161616; color: #5a5a5a; border-color: #232323; }
+button.recording { border-color: #dedede; color: #f2f2f2; }
+
+spinbutton { padding: 0; }
+spinbutton > text { padding: 0 10px; min-width: 56px; background: none; }
+spinbutton > button { border: none; border-left: 1px solid #333333; background: none; padding: 0; min-width: 28px; }
+
+popover > contents, popover > arrow { background: #121212; border: 1px solid #333333; padding: 0; color: #d4d4d4; }
+popover listview > row { padding: 7px 12px; }
+popover listview > row:hover, popover listview > row:selected { background: #222222; color: #f2f2f2; }
+
+switch { background: #121212; border: 1px solid #333333; min-width: 40px; min-height: 20px; padding: 2px; }
+switch > slider { background: #6f6f6f; border: none; min-width: 16px; min-height: 16px; margin: 0; }
+switch:checked { background: #dedede; border-color: #dedede; }
+switch:checked > slider { background: #0a0a0a; }
+switch > image { color: transparent; }
+
+scrollbar { background: none; border: none; }
+scrollbar slider { background: #333333; min-width: 6px; min-height: 30px; }
+scrollbar slider:hover { background: #4a4a4a; }
+
+*:focus-visible { outline: 1px solid #b0b0b0; outline-offset: 1px; }
+.sidebar row:focus-visible { outline-offset: -3px; }

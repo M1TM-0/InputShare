@@ -1,0 +1,21 @@
+[Desktop Entry]
+Type=Application
+Name=Input Share
+GenericName=Teclado e mouse no tablet
+Comment=Compartilha o teclado e o mouse deste computador com um tablet Android por Bluetooth
+Exec=input-share-gui
+Icon=input-share
+Terminal=false
+Categories=Utility;GTK;
+Keywords=bluetooth;teclado;mouse;tablet;android;keyboard;
+StartupNotify=true
+StartupWMClass=io.github.inputshare
+Actions=switch;stop;
+
+[Desktop Action switch]
+Name=Alternar controle
+Exec=input-share switch
+
+[Desktop Action stop]
+Name=Encerrar serviço
+Exec=input-share stop
